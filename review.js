@@ -189,6 +189,9 @@ function go(target) {
     $('#next').textContent=target==='read'?'进入审图 →':'生成客户邮件和报告 →';
     $('#legend').innerHTML=target==='read'?'<span class="blue"><i class="dot"></i>识别区域</span>选择识别值可定位原文。':'<span class="red"><i class="dot"></i>不一致</span><span class="amber"><i class="dot"></i>需确认 / 缺资料</span><span class="green"><i class="dot"></i>已确认</span>';
     renderPipeline();
+    $('#handoff').disabled=!current.source;
+    $('#pathNote').textContent=current.source?'仅传模拟单号和判定状态。未解决的问题会阻止内部复核。':'本机导入文件不跨页面传递。';
+    $('#compareOCR').textContent=current.source?'本页从 PDF 文字层读取图号 '+current.pn+'、版本 '+current.rev+'。历史千问视觉实验在这两项与模拟标注一致。这里只回放对照，不发起新请求。':'仅本机解析，不发送给模型。';
     renderCmp();
     renderStep();
     renderQuote();
@@ -821,9 +824,17 @@ async function start() {
       console.error(job.id,error);
     }
     if(screen==='queue') renderQueue();
+    if(job.ready&&location.hash==='#'+job.id&&screen==='queue')openJob(job,'review');
     if(['read','review'].includes(screen)&&job.ready&&!$('#case').querySelector('option[value="'+job.id+'"]')){
       $('#case').add(new Option(job.id+' · '+job.name,job.id));
     }
   }
 }
 start();
+
+$('#handoff').onclick=()=>{
+ if(!current?.source)return
+ const notes=Object.fromEntries(Object.entries(current.review).map(([k,d])=>[k,decisions[d.status]||'未判定']))
+ try{sessionStorage.setItem('rfq-public-v3',JSON.stringify({id:current.id,notes}))}catch{return notice('无法传递判定，请允许本页使用会话存储。')}
+ location.href='../quote-engine/?rfq='+current.id+'#draft'
+}

@@ -47,7 +47,7 @@
       <div><h1 id="workTitle"></h1><p id="story"></p></div>
       <div class="actions"><select id="case" aria-label="切换来图"></select><button class="secondary" data-import>导入文件</button></div>
     </div>
-    <div id="pipeline"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0"><button class="primary" id="handoff">带入报价试算 →</button><span id="pathNote"></span></div><details class="card pad" style="margin:10px 0"><summary style="cursor:pointer">识别依据与扫描件对照</summary><p id="compareOCR"></p><p>12 张模拟变体各取 8 项，历史原生提取与千问图像直读均匹配 96 项。DeepSeek 匹配 72 项，错误集中在图名标点和 CAGE 码。文件缺文字层或出现冲突时转人工。</p><p>另测 8 组虚构图框，把各页栅格化后交给本机 RapidOCR。按图号、版本、单位是否出现计分，保留冲突供复核。耗时含栅格化，不含初始化，无云端费用。点击查看测试原件。</p><p><a target="_blank" rel="noopener" href="checks/S1.pdf">S1 · 标准</a>　3/3　933 ms　字段齐全</p><p><a target="_blank" rel="noopener" href="checks/S2.pdf">S2 · 竖版</a>　3/3　409 ms　字段齐全</p><p><a target="_blank" rel="noopener" href="checks/S3.pdf">S3 · 旋转</a>　3/3　449 ms　字段齐全</p><p><a target="_blank" rel="noopener" href="checks/S4.pdf">S4 · 跨页</a>　3/3　861 ms　字段齐全</p><p><a target="_blank" rel="noopener" href="checks/S5.pdf">S5 · 低分辨率</a>　3/3　403 ms　字段齐全</p><p><a target="_blank" rel="noopener" href="checks/S6.pdf">S6 · 缺页</a>　2/3　328 ms　缺项 · 人工复核</p><p><a target="_blank" rel="noopener" href="checks/S7.pdf">S7 · 单位冲突</a>　3/3　674 ms　冲突 · 人工复核</p><p><a target="_blank" rel="noopener" href="checks/S8.pdf">S8 · 版本冲突</a>　3/3　635 ms　冲突 · 人工复核</p><p>单套实际样例仅披露 54 项匹配汇总。12 套模拟文件共 312 项，17 条规则判定 203/204 与预设一致，C10 时间线多报一项。</p></details><div id="pipeline"></div>
     <div class="workGrid">
       <div id="issues" class="card"></div>
       <div id="center">
